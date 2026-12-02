@@ -175,12 +175,18 @@ export const GUIA = [
           "Cobrar un pedido o ítems, anular un pedido, anular un ítem que ya salió de cocina, y poner o cambiar un precio propio. Es el permiso más delicado de los pedidos.",
         servicio: "tobt",
       },
-      ...["carta", "delivery", "produccion", "bandeja", "revision"].map((e) => ({
+      ...["carta", "delivery"].map((e) => ({
         id: `estacion:${e}`,
-        titulo: { carta: "Carta", delivery: "Delivery", produccion: "Producción", bandeja: "Bandeja", revision: "Revisión" }[e],
+        titulo: { carta: "Carta", delivery: "Delivery" }[e],
         descripcion: "Reservado: viene en algunos roles de ejemplo, pero hoy ninguna pantalla ni acción lo exige.",
         reservado: true,
       })),
+      // Estaciones de topd (proformas, almacén, revisión y bandeja): cada una abre su pestaña y permite sus pasos.
+      { id: "estacion:produccion", titulo: "Almacén (topd)", descripcion: "Buscar y marcar los ítems de las proformas y pasarlas a revisión.", servicio: "topd" },
+      { id: "estacion:revision", titulo: "Revisión (topd)", descripcion: "Validar el pedido, anular líneas, devolverlo al almacén y cerrarlo.", servicio: "topd" },
+      { id: "estacion:bandeja", titulo: "Bandeja (topd)", descripcion: "Ver todas las proformas y sus relacionales.", servicio: "topd" },
+      { id: "estacion:supervision", titulo: "Supervisión (topd)", descripcion: "Ver cómo va el día en el almacén: quién busca qué, lo hecho y lo pendiente.", servicio: "topd" },
+      { id: "estacion:configuracion", titulo: "Configuración (topd)", descripcion: "Pisos, puntajes, extras y emisores de la empresa.", servicio: "topd" },
     ],
   },
   {

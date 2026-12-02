@@ -187,3 +187,12 @@ test("Facturas (5.89): pide documento:leer y la estación de administración; un
   assert.ok(!ids(["estacion:administracion"]).includes("empresa.facturas"));
   assert.ok(!ids(["*"], []).includes("empresa.facturas"), "sin el servicio tobt no hay facturas");
 });
+
+test("accesibles: Topd es una sola tarjeta; sale con el servicio y al menos una estación", () => {
+  const ids = (yo) => destinosAccesibles(yo).map((d) => d.id);
+  assert.ok(ids(yoCon(["*"], ["topd"])).includes("topd.estaciones"));
+  assert.ok(ids(yoCon(["estacion:produccion"], ["topd"])).includes("topd.estaciones")); // almacenero
+  assert.ok(ids(yoCon(["estacion:revision"], ["topd"])).includes("topd.estaciones"));
+  assert.ok(!ids(yoCon(["*"], ["tobt"])).includes("topd.estaciones")); // sin el servicio no se ofrece
+  assert.ok(!ids(yoCon(["documento:leer", "estacion:cocina"], ["topd"])).includes("topd.estaciones")); // sin estación de topd tampoco
+});

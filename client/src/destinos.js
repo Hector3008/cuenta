@@ -15,6 +15,8 @@ export function permite(permisos, requerido) {
  *  - id: el valor que se guarda en `Usuario.paginaPrincipal`. Nunca una URL. Formato validado por el
  *    núcleo: 1 a 3 segmentos en minúsculas, números y "_", separados por punto.
  *  - requiere: permiso (formato `recurso:accion`), una lista de permisos (hacen falta todos) o null si basta con haber entrado.
+ *  - requiereAlguno: (opcional) lista de permisos de los que basta uno; sirve cuando un servicio tiene varias estaciones y la
+ *    tarjeta es una sola (topd). Se suma a `requiere`.
  *  - servicio: código del servicio que la empresa debe tener contratado y activo, o null.
  *  - disponible: solo los que ya tienen pantalla se muestran. Los demás documentan lo previsto.
  *  - abre: { pantalla } para una pantalla de `cuenta`, o { enlace } con una ruta relativa al gateway
@@ -177,6 +179,17 @@ export const DESTINOS = [
     abre: { enlace: "tobt/#disponibilidad" },
   },
   {
+    id: "topd.estaciones",
+    titulo: "Topd",
+    descripcion: "Proformas, almacén, revisión del despacho y bandeja.",
+    requiere: null,
+    // Cada persona entra con la estación que su rol permite; topd muestra solo esas pestañas.
+    requiereAlguno: ["estacion:creacion", "estacion:produccion", "estacion:revision", "estacion:bandeja", "estacion:supervision", "estacion:configuracion"],
+    servicio: "topd",
+    disponible: true,
+    abre: { enlace: "topd/" },
+  },
+  {
     id: "stock.dashboard",
     titulo: "Stock",
     descripcion: "Dashboard de la snapshot diaria de stock y su predicción.",
@@ -196,7 +209,8 @@ export function destinosAccesibles(yo, catalogo = DESTINOS) {
       d.disponible &&
       d.abre &&
       (!d.servicio || servicios.includes(d.servicio)) &&
-      [].concat(d.requiere ?? []).every((r) => permite(permisos, r)),
+      [].concat(d.requiere ?? []).every((r) => permite(permisos, r)) &&
+      (!d.requiereAlguno?.length || d.requiereAlguno.some((r) => permite(permisos, r))),
   );
 }
 
